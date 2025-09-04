@@ -12,7 +12,7 @@ if (isset($_POST["modify"])) {
     $prenom = $_POST['prenom'];
     $mail = $_POST['mail'];
     $codepostal = $_POST['codepostal'];
-    
+
 
     $error = [];
 
@@ -40,34 +40,18 @@ if (isset($_POST["modify"])) {
     } else {
 
         try {
-            /*
-            $nom_safe = htmlspecialchars(($nom));
-            $prenom_safe = htmlspecialchars(($prenom));
-            $mail_safe = htmlspecialchars(($mail));
-            $codepostal_safe = htmlspecialchars(($codepostal));
-*/
+
             $sql = $db->prepare("UPDATE user SET nom = ? , prenom = ? , mail = ? , codepostal = ? WHERE id = ?");
 
-     //       $sql->execute([$nom_safe, $prenom_safe, $mail_safe, $codepostal_safe, $id]);
             $sql->execute([$nom, $prenom, $mail, $codepostal, $id]);
 
-
-/*         if ($maj_ok){
-                echo "maj ok";
-            }else {
-                echo "maj ko";
-                echo "raison: ";
-                print_r(($sql->errorInfo()));
-            }
-*/
-
-             header("Location: ./");
-             exit();
+            header("Location: ./");
+            exit();
         } catch (PDOException $e) {
-            die ("erreur de maj : " . $e->getMessage());
+            die("erreur de maj : " . $e->getMessage());
         }
     }
-}else {
+} else {
     header("location:  ./");
     exit();
 }

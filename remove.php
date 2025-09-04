@@ -11,4 +11,4 @@ if (isset($_GET["remove"])) {
 }
 
 
-header ("Location: ./");
+header("Location: ./");

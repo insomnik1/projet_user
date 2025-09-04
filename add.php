@@ -17,9 +17,9 @@ if (isset($_SESSION['save_data'])) {
 
 include "./db.php";
 
-$db_output = 
+$db_output =
 
-$user = $user ?? ["nom" => "", "prenom" => "", "mail" => "", "codepostal" => ""];
+    $user = $user ?? ["nom" => "", "prenom" => "", "mail" => "", "codepostal" => ""];
 
 if (isset($_POST["submit"])) {
 
